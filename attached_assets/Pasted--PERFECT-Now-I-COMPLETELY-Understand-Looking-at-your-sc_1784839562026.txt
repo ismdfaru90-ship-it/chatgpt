@@ -1,0 +1,118 @@
+🎯 PERFECT! Now I COMPLETELY Understand!
+
+Looking at your screenshots, the flow is:
+
+``
+Go to use.ai
+Click "Sign in" → Login Modal appears
+Enter email (xxxx@gmail.com)
+Click Continue
+   ├─ If "Check your email" appears → Close & Retry
+   └─ If "Upgrade to PRO" popup → Close it (Image 3)
+Chat interface loads (Image 4)
+Model selector shows (Auto, Sonnet 5, Fable 5, etc.)
+Type prompt: "what is AI"
+Select Model: "Fable 5"
+Send (press Enter or click button)
+Wait for response (Image 6)
+SCRAPE response text from DOM
+EXTRACT clean text
+Send back to YOUR app chatbox
+Display to user
+`
+
+📊 Updated Architecture for use.ai Scraping
+
+`
+┌─────────────────────────────────┐
+│   Your Frontend (React Chat)    │
+│  User types prompt              │
+│  Clicks Send                    │
+└──────────────┬──────────────────┘
+               │ POST /api/scrape
+┌──────────────▼──────────────────┐
+│   Your Backend API (Express)    │
+│  - Validate request             │
+│  - Call Playwright scraper      │
+│  - Process response             │
+└──────────────┬──────────────────┘
+               │
+┌──────────────▼──────────────────────────────────┐
+│   Playwright Automation Engine                  │
+│                                                 │
+│  1. Navigate to use.ai                         │
+│  2. Click "Sign in" button                     │
+│  3. Handle Email Login:                        │
+│     - Fill email input                         │
+│     - Click Continue                           │
+│     - Wait for email check (retry if needed)   │
+│  4. Close PRO Upgrade popup                    │
+│  5. Select Model (Fable 5)                     │
+│  6. Type prompt in textbox                     │
+│  7. Send message (Enter key)                   │
+│  8. Wait for response                          │
+│  9. SCRAPE response from DOM                   │
+│  10. Extract clean text                        │
+└──────────────┬──────────────────────────────────┘
+               │
+┌──────────────▼──────────────────┐
+│   use.ai (Data Source)          │
+│  - Processes prompt             │
+│  - Returns response             │
+│  - Frontend displays it         │
+└─────────────────────────────────┘
+               │
+┌──────────────▼──────────────────┐
+│   Scraped Text (Extracted)      │
+│   Sent back to YOUR app         │
+└──────────────┬──────────────────┘
+               │
+┌──────────────▼──────────────────┐
+│   Your App Chatbox              │
+│   Display result to user        │
+└─────────────────────────────────┘
+`
+
+🔍 DOM Selectors Needed from Screenshots
+
+Based on your images, I need to extract these selectors:
+
+From Image 1 & 2 (Login):
+`typescript
+// Homepage
+SIGNINBUTTON: "Sign in" button (top right)
+INPUTEMAIL: Email input field in modal
+CONTINUEBUTTON: "Continue" button (blue)
+CLOSEMODAL: X button to close modal
+`
+
+From Image 3 (PRO Popup):
+`typescript
+// Upgrade popup
+CLOSEUPGRADEPOPUP: X button (top right of popup)
+OR: Click outside to close
+`
+
+From Image 4 (Model Selector):
+`typescript
+MODELDROPDOWN: "Auto" dropdown button
+MODELOPTION: "Fable 5" in the dropdown list
+`
+
+From Image 4 & 5 (Chat):
+`typescript
+CHATINPUT: "Type a message..." textbox
+SENDBUTTON: Arrow/send button (gray circle)
+RESPONSECONTAINER: Where response appears
+``
+
+✅ I'll Now Create Complete Solution
+What You'll Get:
+use.ai-scraper.ts - Playwright automation
+backend-api.ts - Express scraping API
+ChatApp.tsx - Frontend showing scraped results
+Implementation guide - Step by step
+Error handling - Email check retries, popup closing
+Architecture doc - Scraping-based design
+
+Let me create the complete solution now: create  a ai chatbox gpt stlye web app where answers will loaded from backend palywright architecture using above prompt and get the results
